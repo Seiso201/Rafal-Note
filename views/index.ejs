@@ -1,0 +1,31 @@
+<%- include('partials/header.ejs'); -%>
+
+    <h2>Book I've Read</h2>
+
+    <p>Tiny summary but detailed notes for each.This page will constantly update as I read more, so bookmark it if you want to check back in a few months.</p>
+    <p>These books are sorted by. 
+      <a href="/?sort=title">Title</a>, 
+      <a href="/?sort=date_read">Newest</a> or
+      <a href="/?sort=rating">Best</a>
+    </p>
+    <p>If you have any question or talking, Please contact to my Email : rafal@mail.com</p>
+    <hr><br>
+    <a href="/form" id="text-link">Add Book++</a>
+    <br><br><hr>
+
+<% books.forEach(book => { %>
+<div class="container">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/<%=book.isbn%>-M.jpg"
+      alt="Thisbook"
+      class="box-img"
+    />
+  <div class="box-text">
+    <h3><a href="/book/<%= book.id %>"><%= book.title %></a></h3>
+    <small>Date read: <%= book.date_read.toISOString().split('T')[0] %>. How strongly I recommend it: <%= book.rating %>/10</small>
+    <p><%= book.comment %></p>
+  </div>
+</div>
+<% }); %>
+
+<%- include('partials/footer.ejs'); -%>

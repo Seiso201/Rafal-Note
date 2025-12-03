@@ -1,0 +1,74 @@
+<%- include('partials/header.ejs'); -%>
+<h2>Add Book</h2>
+
+<% if (book!=null && note!=null) { %>
+<div>
+  <form action="/edited/<%= book.id %>" method="post">
+    <p>Add your title</p>
+    <input type="text" name="title" placeholder="Add title" class="mid-input" value="<%= book.title%>"/>
+    <input type="text" name="isbn" placeholder="Add isbn" class="sm-input" value="<%= book.isbn%>"/>
+    <input
+      type="number"
+      name="rating"
+      placeholder="Add rating"
+      class="rating-input"
+      min="1"
+      max="10"
+      value="<%= book.rating %>"
+    />
+    <input type="date" name="date_read" class="sm-input" value="<%= book.date_read.toISOString().split('T')[0]%>"/>
+    <p>Add your comment:</p>
+    <textarea
+      name="comment"
+      rows="10"
+      cols="100"
+      placeholder="Add your comment"
+    ><%= book.comment %></textarea>
+    <p>Add your note:</p>
+    <textarea
+      name="note"
+      rows="20"
+      cols="145"
+      placeholder="Add your note"
+    ><%= note.text %></textarea>
+    <br />
+    <button class="btn-green" type="submit">Submit</button>
+  </form>
+</div>
+<% } else { %>
+<div>
+  <form action="/new" method="post">
+    <p>Add your title</p>
+    <input type="text" name="title" placeholder="Add title" class="mid-input" />
+    <input type="text" name="isbn" placeholder="Add isbn" class="sm-input" />
+    <input
+      type="number"
+      name="rating"
+      placeholder="Add rating"
+      class="rating-input"
+      min="1"
+      max="10"
+      value="1"
+    />
+    <input type="date" name="date_read" class="sm-input" />
+    <p>Add your comment:</p>
+    <textarea
+      name="comment"
+      rows="10"
+      cols="100"
+      placeholder="Add your comment"
+    ></textarea>
+    <p>Add your note:</p>
+    <textarea
+      name="note"
+      rows="20"
+      cols="145"
+      placeholder="Add your note"
+    ></textarea>
+    <br />
+    <button class="btn-green" type="submit">Submit</button>
+  </form>
+</div>
+<% } %>
+
+<%- include('partials/footer.ejs'); -%>

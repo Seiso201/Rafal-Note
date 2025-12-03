@@ -1,0 +1,32 @@
+<%- include('partials/header.ejs'); -%>
+
+<div class="container">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg"
+      alt="Thisbook"
+      class="box-img"
+    />
+  <div class="box-text">
+    <h2><%= book.title %></></h2>
+    <small>ISBN: <%= book.isbn %></small> <br><br>
+    <small>Date read: <%= book.date_read.toISOString().split('T')[0] %>.</small> <br><br>
+    <small>How strongly I recommend it: <%= book.rating %>/10</small> <br><br>
+    <small>(See <a href="/">My List of 30+ Books</a>, For More.)</small>
+    <p><%= book.comment %></p>
+  </div>
+
+  <h3>My Note:</h3>
+  <p><%- note.text.replace(/\n/g, '<br>') %></p>
+</div>
+
+<div class="box-flex">
+  <form action="/edit/<%= book.id %>" method="get">
+  <button class="btn-green" type="submit">Edit</button>
+</form>
+
+<form action="/delete/<%= book.id %>" method="post">
+  <button class="btn-red">Delete</button>
+</form>
+</div>
+
+<%- include('partials/footer.ejs'); -%>
